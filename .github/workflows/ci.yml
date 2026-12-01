@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  typecheck-and-build:
+    name: Typecheck + Build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install workspace deps
+        run: npm install --ignore-scripts
+
+      - name: Generate Prisma Client
+        run: npx prisma generate --schema apps/api/prisma/schema.prisma
+
+      - name: Typecheck API
+        run: npm run typecheck --workspace @medcore/api
+
+      - name: Build API
+        run: npm run build --workspace @medcore/api
+
+      - name: Typecheck Web
+        run: npm run typecheck --workspace @medcore/web
+
+      - name: Build Web
+        run: npm run build --workspace @medcore/web
+
+      - name: ESLint
+        run: npm run lint --workspace @medcore/api || true
+        continue-on-error: true

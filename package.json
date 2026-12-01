@@ -1,0 +1,40 @@
+{
+  "name": "medcore-hms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MedCore HMS - Enterprise Hospital Management SaaS Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "db:up": "node scripts/db.mjs up",
+    "db:down": "node scripts/db.mjs down",
+    "db:reset": "node scripts/db.mjs reset",
+    "prisma:generate": "npm run prisma:generate -w @medcore/api",
+    "db:migrate": "npm run prisma:migrate -w @medcore/api",
+    "db:deploy": "npm run prisma:deploy -w @medcore/api",
+    "db:seed": "npm run db:seed -w @medcore/api",
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @medcore/api",
+    "dev:web": "npm run dev -w @medcore/web",
+    "build": "npm run build -w @medcore/api && npm run build -w @medcore/web",
+    "build:api": "npm run build -w @medcore/api",
+    "build:web": "npm run build -w @medcore/web",
+    "start:api": "npm run start -w @medcore/api",
+    "start:web": "npm run start -w @medcore/web",
+    "typecheck": "npm run typecheck -w @medcore/api && npm run typecheck -w @medcore/web",
+    "lint": "npm run lint -w @medcore/api && npm run lint -w @medcore/web",
+    "test": "npm run test -w @medcore/api",
+    "test:e2e": "npm run test:e2e -w @medcore/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "embedded-postgres": "16.16.0-beta.19",
+    "typescript": "^5.7.2"
+  }
+}

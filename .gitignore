@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# builds
+dist/
+build/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# environment - never commit secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# local database (embedded PostgreSQL dev instance)
+.pgdata/
+
+# uploads
+uploads/
+!uploads/.gitkeep
+
+# test / coverage
+coverage/
+*.lcov
+
+# logs
+*.log
+npm-debug.log*
+logs/
+
+# misc
+.DS_Store
+Thumbs.db
+.vercel
+.idea/
+.vscode/*
+!.vscode/extensions.json
+temp/
