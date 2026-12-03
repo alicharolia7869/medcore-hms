@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
 
+const proxyTarget = process.env.API_PROXY_TARGET?.replace(/\/$/, '');
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -7,6 +9,15 @@ const nextConfig: NextConfig = {
   output: process.env.DOCKER_BUILD === 'true' ? 'standalone' : undefined,
   experimental: {
     optimizePackageImports: ['lucide-react', 'recharts'],
+  },
+  async rewrites() {
+    if (!proxyTarget) return [];
+    return [
+      {
+        source: '/api/v1/:path*',
+        destination: `${proxyTarget}/api/v1/:path*`,
+      },
+    ];
   },
   async headers() {
     return [

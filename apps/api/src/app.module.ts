@@ -25,6 +25,7 @@ import { PdfModule } from './pdf/pdf.module';
 import { MailModule } from './mail/mail.module';
 import { SmsModule } from './sms/sms.module';
 import { JobsModule } from './jobs/jobs.module';
+import { HealthModule } from './health/health.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { OriginGuard } from './common/guards/origin.guard';
@@ -58,6 +59,7 @@ import { OriginGuard } from './common/guards/origin.guard';
     AnalyticsModule,
     SettingsModule,
     JobsModule,
+    HealthModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

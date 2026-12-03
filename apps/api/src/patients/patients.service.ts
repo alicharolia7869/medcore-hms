@@ -129,6 +129,11 @@ export class PatientsService {
   }
 
   async get(user: AuthUser, id: string) {
+    // Prevent IDOR: a patient may only access their own record. The explicit `id`
+    // below would otherwise override the patient restriction from scopedWhere().
+    if (user.role === Role.PATIENT && id !== user.patientId) {
+      throw new NotFoundException('Patient not found');
+    }
     const patient = await this.prisma.patient.findFirst({
       where: { ...this.scopedWhere(user), id },
       include: {
@@ -298,6 +303,10 @@ export class PatientsService {
   }
 
   async update(user: AuthUser, id: string, dto: any) {
+    // Prevent IDOR: a patient may only update their own record.
+    if (user.role === Role.PATIENT && id !== user.patientId) {
+      throw new NotFoundException('Patient not found');
+    }
     const existing = await this.prisma.patient.findFirst({
       where: { ...this.scopedWhere(user), id },
       include: { address: true },

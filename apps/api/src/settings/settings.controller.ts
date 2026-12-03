@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 import { CurrentUser, Roles } from '../common/decorators';
@@ -50,7 +50,7 @@ export class SettingsController {
     @Query('hospitalId') hospitalId?: string,
   ) {
     if (!['stripe', 'razorpay'].includes(provider)) {
-      throw new Error('Unsupported gateway');
+      throw new BadRequestException('Unsupported gateway');
     }
     return this.settings.clearGatewayKeys(user, provider, hospitalId);
   }

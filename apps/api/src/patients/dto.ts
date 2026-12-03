@@ -10,13 +10,18 @@ export const addressSchema = z.object({
   country: z.string().trim().max(80).optional().default('India'),
 });
 
+const optionalEmail = z.preprocess(
+  (v) => (typeof v === 'string' && v.trim() === '' ? null : v),
+  z.string().trim().toLowerCase().email().optional().nullable(),
+);
+
 export const createPatientSchema = z.object({
   firstName: z.string().trim().min(1).max(60),
   lastName: z.string().trim().min(1).max(60),
   dateOfBirth: z.coerce.date(),
   gender: z.enum(['MALE', 'FEMALE', 'OTHER']),
   phone: z.string().trim().min(6, 'Enter a valid phone number').max(20),
-  email: z.string().trim().toLowerCase().email().optional().nullable(),
+  email: optionalEmail,
   bloodGroup: z
     .enum([
       'A_POSITIVE',
@@ -50,5 +55,5 @@ export const updatePatientSchema = createPatientSchema
   .omit({ createPortalAccount: true, portalPassword: true, hospitalId: true })
   .partial()
   .extend({
-    email: z.string().trim().toLowerCase().email().optional().nullable(),
+    email: optionalEmail,
   });

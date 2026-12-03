@@ -1,5 +1,6 @@
 import './globals.css';
 import { Toaster } from 'sonner';
+import { Providers } from '@/components/providers';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,8 +12,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className="bg-background text-foreground antialiased">
-        <Toaster position="bottom-right" richColors closeButton />
-        {children}
+        <Providers>
+          <Toaster position="bottom-right" richColors closeButton />
+          {children}
+        </Providers>
       </body>
     </html>
   );

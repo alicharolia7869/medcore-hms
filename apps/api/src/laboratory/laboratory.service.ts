@@ -173,7 +173,7 @@ export class LaboratoryService {
     } else if (query.doctorId) {
       where.doctorId = query.doctorId;
     }
-    if (query.patientId) where.patientId = query.patientId;
+    if (user.role !== Role.PATIENT && query.patientId) where.patientId = query.patientId;
     if (query.status) where.status = query.status as LabOrderStatus;
     if (query.priority) where.priority = query.priority as any;
     if (query.from || query.to) where.orderedAt = dateRange(query.from, query.to);

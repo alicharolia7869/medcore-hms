@@ -1,15 +1,31 @@
 {
   "preset": "ts-jest",
   "testEnvironment": "node",
-  "moduleFileExtensions": ["js", "json", "ts"],
-  "testMatch": ["**/test/*.spec.ts"],
-  "roots": ["<rootDir>/test"],
+  "rootDir": "..",
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "testMatch": [
+    "<rootDir>/test/*.spec.ts"
+  ],
+  "roots": [
+    "<rootDir>/test"
+  ],
   "testTimeout": 60000,
   "moduleNameMapper": {
-    "^@/": ["<rootDir>/src/"]
+    "^@/": [
+      "<rootDir>/src/"
+    ]
   },
   "transform": {
-    "^.+\\.tsx?$": ["ts-jest", { "isolatedModules": true }]
+    "^.+\\.tsx?$": [
+      "ts-jest",
+      {
+        "isolatedModules": true
+      }
+    ]
   },
   "forceExit": true
 }

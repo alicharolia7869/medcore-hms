@@ -16,7 +16,6 @@ import {
   normalizePagination,
   paginationMeta,
   tenantScope,
-  toNumber,
 } from '../common/utils';
 
 @Injectable()
@@ -39,7 +38,7 @@ export class PrescriptionsService {
     } else if (query.doctorId) {
       where.doctorId = query.doctorId;
     }
-    if (query.patientId) where.patientId = query.patientId;
+    if (user.role !== Role.PATIENT && query.patientId) where.patientId = query.patientId;
     if (query.status) where.status = query.status as PrescriptionStatus;
     if (query.from || query.to) where.issuedAt = dateRange(query.from, query.to);
     if (query.search) {

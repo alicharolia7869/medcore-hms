@@ -2,7 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, NotFoundException 
 import { Prisma, Role } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
-import { AuthUser, DEFAULT_HOSPITAL_SETTINGS, HospitalSettings } from '../common/types';
+import { AuthUser, HospitalSettings } from '../common/types';
 import { decryptSecret, encryptSecret } from '../common/crypto';
 import {
   normalizePagination,

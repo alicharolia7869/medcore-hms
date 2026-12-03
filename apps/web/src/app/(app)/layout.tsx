@@ -1,34 +1,60 @@
 'use client';
 
-import { useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Sidebar, Header } from '@/components/app/sidebar';
+import { Spinner } from '@/components/ui/ui';
 import { useBootstrapped } from '@/lib/store';
+import { useUnreadNotificationsCount } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
-  const { user } = useBootstrapped();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { user, bootstrapped } = useBootstrapped();
+  const { data: unread } = useUnreadNotificationsCount(Boolean(user));
 
-  if (!user) return null;
+  useEffect(() => {
+    if (bootstrapped && !user) {
+      router.replace('/login');
+    }
+  }, [bootstrapped, user, router]);
 
-  const badgeCount = user.role === 'PATIENT' ? 0 : 0;
-  const titleClass = pathname.startsWith('/dashboard') || pathname.startsWith('/patients') ? '' : '';
+  if (!bootstrapped || !user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-3">
+          <Spinner />
+          <p className="text-sm text-muted-foreground">Loading MedCore HMS…</p>
+        </div>
+      </div>
+    );
+  }
+
+  const badgeCount = unread?.count ?? 0;
 
   return (
     <div className="min-h-screen bg-background">
-      <Sidebar user={user} collapsed={collapsed} onToggle={() => setCollapsed((v) => !v)} />
-      <Header user={user} badgeCount={badgeCount} />
+      <Sidebar
+        user={user}
+        collapsed={collapsed}
+        mobileOpen={mobileOpen}
+        onToggle={() => setCollapsed((v) => !v)}
+        onMobileClose={() => setMobileOpen(false)}
+      />
+      <Header
+        user={user}
+        badgeCount={badgeCount}
+        onMobileMenuClick={() => setMobileOpen((v) => !v)}
+      />
       <main
         className={cn(
-          'transition-all duration-300 pt-16 min-h-[calc(100vh-4rem)] pl-16 md:pl-24',
-          !collapsed && 'pl-64',
+          'min-h-screen pt-16 transition-all duration-300',
+          collapsed ? 'md:pl-16' : 'md:pl-64',
         )}
-        style={{ paddingLeft: collapsed ? 64 : 256 }}
       >
-        {titleClass}
-        <div className="mx-auto w-full max-w-[1440px] px-6 pb-12 pt-8">{children}</div>
+        <div className="mx-auto w-full max-w-[1440px] px-4 pb-12 pt-6 sm:px-6 sm:pt-8">{children}</div>
       </main>
     </div>
   );

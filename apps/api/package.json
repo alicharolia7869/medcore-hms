@@ -5,7 +5,7 @@
   "description": "MedCore HMS REST API (NestJS + Prisma + PostgreSQL)",
   "scripts": {
     "dev": "nest start --watch",
-    "build": "nest build",
+    "build": "prisma generate && nest build",
     "start": "node dist/main.js",
     "start:prod": "node dist/main.js",
     "typecheck": "tsc --noEmit",

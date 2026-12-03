@@ -8,7 +8,6 @@ import {
   InventoryTxnType,
   Prisma,
   PrescriptionStatus,
-  Role,
 } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';

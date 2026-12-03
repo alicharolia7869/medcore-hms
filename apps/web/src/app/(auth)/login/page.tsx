@@ -3,9 +3,8 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { api } from '@/lib/store';
+import { api, extractApiError, useAuthStore } from '@/lib/store';
 import { AuthShell, Button } from '@/components/auth/auth-shell';
-import { useAuthStore } from '@/lib/store';
 import { useRouter } from 'next/navigation';
 import { Lock, Mail, ShieldCheck, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 
@@ -27,7 +26,7 @@ export default function LoginPage() {
       toast.success(`Welcome back, ${res.data.user.firstName}!`);
       router.push('/dashboard');
     } catch (error: any) {
-      setError(error?.response?.data?.message || 'Unable to sign in. Please check your credentials.');
+      setError(extractApiError(error, 'Unable to sign in. Please check your credentials.'));
     } finally {
       setSubmitting(false);
     }
@@ -37,7 +36,7 @@ export default function LoginPage() {
     <AuthShell
       title="Sign in to MedCore HMS"
       subtitle="Sign in with your hospital credentials"
-      footer={<Link href="/auth/forgot-password" className="font-medium text-primary-600 hover:underline">Forgot password?</Link>}
+      footer={<Link href="/forgot-password" className="font-medium text-primary-600 hover:underline">Forgot password?</Link>}
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
         {error ? (
@@ -84,7 +83,7 @@ export default function LoginPage() {
         <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-background px-3 text-xs text-muted-foreground">Or</span>
       </div>
       <Button asChild variant="outline" className="w-full">
-        <Link href="/auth/register" className="flex items-center justify-center gap-2 py-2.5 text-sm">
+        <Link href="/register" className="flex items-center justify-center gap-2 py-2.5 text-sm">
           <ShieldCheck className="h-4 w-4" /> Create a new account
         </Link>
       </Button>

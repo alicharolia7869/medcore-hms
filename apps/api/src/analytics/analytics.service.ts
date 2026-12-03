@@ -568,6 +568,10 @@ export class AnalyticsService {
       const data = await this.pharmacyReport(user, query);
       header = ['Medicine', 'Unit', 'Units dispensed', 'Retail value'];
       rows = data.topDispensed.map((row) => [row.name, row.unit, row.units, row.value.toFixed(2)]);
+    } else if (report === 'payments') {
+      const data = await this.payments(user, query);
+      header = ['Method', 'Transactions', 'Amount'];
+      rows = data.byMethod.map((row) => [row.method, row.count, row.amount.toFixed(2)]);
     } else {
       throw new ForbiddenException('Unknown report');
     }

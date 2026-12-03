@@ -18,7 +18,6 @@ import {
   normalizePagination,
   paginationMeta,
   round2,
-  settingsOf,
   tenantScope,
   toNumber,
 } from '../common/utils';
@@ -51,7 +50,7 @@ export class PaymentsService {
     if (query.status) where.status = query.status as PaymentStatus;
     if (query.method) where.method = query.method as PaymentMethod;
     if (query.invoiceId) where.invoiceId = query.invoiceId;
-    if (query.patientId) where.invoice = { patientId: query.patientId };
+    if (user.role !== Role.PATIENT && query.patientId) where.invoice = { patientId: query.patientId };
     if (query.from || query.to) where.createdAt = dateRange(query.from, query.to);
     if (query.search) {
       where.OR = [

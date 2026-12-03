@@ -47,8 +47,8 @@ export const hospitalStatusSchema = z.object({
 });
 
 export const subscriptionSchema = z.object({
-  plan: z.enum(['TRIAL', 'BASIC', 'PROFESSIONAL', 'ENTERPRISE']).optional(),
-  status: z.enum(['TRIALING', 'ACTIVE', 'PAST_DUE', 'CANCELLED', 'EXPIRED']).optional(),
+  plan: z.enum(['TRIAL', 'STARTER', 'PROFESSIONAL', 'ENTERPRISE']).optional(),
+  status: z.enum(['TRIALING', 'ACTIVE', 'PAST_DUE', 'CANCELLED', 'SUSPENDED']).optional(),
   priceMonthly: z.coerce.number().min(0).max(1_000_000).optional(),
   seats: z.coerce.number().int().min(1).max(100000).optional(),
   endsAt: z.coerce.date().optional().nullable(),

@@ -34,7 +34,7 @@ export class UsersService {
       deletedAt: null,
       role: { notIn: ['PATIENT', 'SUPER_ADMIN'] },
     };
-    if (query.role) where.role = query.role as any;
+    if (query.role && query.role !== 'PATIENT' && query.role !== 'SUPER_ADMIN') where.role = query.role as any;
     if (query.isActive === 'false') where.isActive = false;
     if (query.isActive === 'true') where.isActive = true;
     if (query.search) {
@@ -51,6 +51,7 @@ export class UsersService {
         where,
         select: {
           id: true,
+          hospitalId: true,
           email: true,
           firstName: true,
           lastName: true,

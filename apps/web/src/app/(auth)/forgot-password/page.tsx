@@ -54,7 +54,7 @@ export default function ForgotPasswordPage() {
           </Button>
         </form>
       )}
-      <Link href="/auth/login" className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline">
+      <Link href="/login" className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline">
         <ArrowLeft className="h-4 w-4" /> Back to sign in
       </Link>
     </AuthShell>

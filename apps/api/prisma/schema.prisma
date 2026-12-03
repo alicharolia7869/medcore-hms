@@ -444,6 +444,7 @@ model Patient {
   @@index([hospitalId, lastName, firstName])
   @@index([hospitalId, phone])
   @@index([hospitalId, createdAt])
+  @@index([registeredById])
 }
 
 model Room {
@@ -505,6 +506,7 @@ model Appointment {
   @@index([doctorId, scheduledAt])
   @@index([patientId, scheduledAt])
   @@index([hospitalId, status])
+  @@index([createdById])
 }
 
 model MedicalRecord {
@@ -547,6 +549,7 @@ model MedicalRecord {
 
   @@index([hospitalId, patientId, createdAt])
   @@index([doctorId, createdAt])
+  @@index([createdById])
 }
 
 model Prescription {
@@ -577,6 +580,8 @@ model Prescription {
 
   @@index([hospitalId, patientId, issuedAt])
   @@index([hospitalId, status])
+  @@index([createdById])
+  @@index([dispensedById])
 }
 
 model PrescriptionItem {
@@ -594,6 +599,7 @@ model PrescriptionItem {
   unitPrice      Decimal?     @db.Decimal(12, 2)
 
   @@index([prescriptionId])
+  @@index([medicineId])
 }
 
 // ---------------------------------------------------------------------------
@@ -671,6 +677,7 @@ model InventoryTransaction {
 
   @@index([hospitalId, createdAt])
   @@index([medicineId, createdAt])
+  @@index([performedById])
 }
 
 // ---------------------------------------------------------------------------
@@ -729,6 +736,8 @@ model LabOrder {
 
   @@index([hospitalId, status])
   @@index([patientId, orderedAt])
+  @@index([technicianId])
+  @@index([approvedById])
 }
 
 model LabResult {
@@ -749,6 +758,7 @@ model LabResult {
   updatedAt      DateTime  @updatedAt
 
   @@index([labOrderId])
+  @@index([performedById])
 }
 
 // ---------------------------------------------------------------------------
@@ -784,6 +794,7 @@ model Invoice {
   @@index([hospitalId, status])
   @@index([hospitalId, issuedAt])
   @@index([patientId, issuedAt])
+  @@index([createdById])
 }
 
 model InvoiceItem {
@@ -827,6 +838,7 @@ model Payment {
   @@index([hospitalId, status])
   @@index([invoiceId])
   @@index([hospitalId, createdAt])
+  @@index([createdById])
 }
 
 // ---------------------------------------------------------------------------

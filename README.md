@@ -117,9 +117,31 @@ Expected: `Tests: 12 passed`.
 - API at `http://localhost:4000/api/v1` (see Swagger at `http://localhost:4000/docs`).
 - Frontend proxies API calls from the same origin; CORS allows only configured origins.
 
+## 🚀 Production Deployment
+
+| Layer | Target | Notes |
+|---|---|---|
+| Frontend | **Vercel** (`medcore-hms`) | Set `NEXT_PUBLIC_API_BASE` (build-time) to the API URL |
+| Backend | **Vercel** (`api`) / EC2 / Docker | NestJS serverless or container; needs `DATABASE_URL` |
+| Database | **Managed PostgreSQL 16** (Neon/RDS/Cloud SQL) | Pooled URL with `sslmode=require` |
+| Redis | **Managed Redis 7** (optional) | Enables BullMQ jobs; else in-process |
+
+Health checks: `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (DB readiness).
+Full variable reference: [ENVIRONMENT_VARIABLES.md](ENVIRONMENT_VARIABLES.md).
+Production status & remediation: [PRODUCTION_READINESS_REPORT.md](PRODUCTION_READINESS_REPORT.md).
+
 ## 📄 Docs
 
+- [ARCHITECTURE.md](ARCHITECTURE.md) — architecture diagram & component map
+- [DATABASE_ER.md](DATABASE_ER.md) — database ER diagram
+- [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — REST API reference (Swagger at `/docs`)
+- [ENVIRONMENT_VARIABLES.md](ENVIRONMENT_VARIABLES.md) — every env var explained
+- [TEST_COVERAGE_REPORT.md](TEST_COVERAGE_REPORT.md) — test & coverage report
+- [PROJECT_REPORT.md](PROJECT_REPORT.md) — project delivery report
+- [PRODUCTION_READINESS_REPORT.md](PRODUCTION_READINESS_REPORT.md) — go-live checklist
 - [DEMO_CREDENTIALS.md](DEMO_CREDENTIALS.md) — dev accounts (do not use in production)
+- [SECURITY_AUDIT.md](SECURITY_AUDIT.md) — security control matrix
+- [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md) — phase reports
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) — architecture, decisions, module roadmap
 - [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) — live status of implementation
 - `apps/api/prisma/schema.prisma` — canonical data model

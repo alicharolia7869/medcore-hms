@@ -40,7 +40,7 @@ export const NAV_BY_ROLE: Record<string, { label: string; groups: { label?: stri
     label: 'Hospital Dashboard',
     groups: [
       { label: 'Overview', items: [{ href: '/dashboard', label: 'Dashboard', icon: Home }] },
-      { label: 'Facility', items: [{ href: '/departments', label: 'Departments', icon: BedDouble }] },
+      { label: 'Facility', items: [{ href: '/departments', label: 'Departments & Rooms', icon: BedDouble }, { href: '/users', label: 'Staff & Users', icon: Users }] },
       { label: 'Workflow', items: [{ href: '/patients', label: 'Patients', icon: Users }, { href: '/doctors', label: 'Doctors', icon: ShieldCheck }, { href: '/appointments', label: 'Appointments', icon: CalendarClock }, { href: '/medical-records', label: 'Medical Records', icon: Stethoscope }] },
       { label: 'Clinical', items: [{ href: '/prescriptions', label: 'Prescriptions', icon: Stethoscope }, { href: '/laboratory', label: 'Laboratory', icon: Microscope }, { href: '/pharmacy', label: 'Pharmacy', icon: PillBottle }] },
       { label: 'Finance', items: [{ href: '/billing', label: 'Billing', icon: DollarSign }, { href: '/payments', label: 'Payments', icon: ShieldAlert }, { href: '/reports', label: 'Reports', icon: BarChart3 }] },

@@ -23,7 +23,6 @@ import {
 } from '../common/utils';
 import {
   addMinutes,
-  dateAtMinutes,
   overlaps,
   parseDateOnly,
   parseTimeToMinutes,
@@ -57,7 +56,7 @@ export class AppointmentsService {
     } else if (query.doctorId) {
       where.doctorId = query.doctorId;
     }
-    if (query.patientId) where.patientId = query.patientId;
+    if (user.role !== Role.PATIENT && query.patientId) where.patientId = query.patientId;
     if (query.departmentId) where.departmentId = query.departmentId;
     if (query.status) {
       const statuses = query.status.split(',').filter(Boolean) as AppointmentStatus[];

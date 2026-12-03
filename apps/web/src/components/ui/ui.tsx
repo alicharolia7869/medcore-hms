@@ -50,10 +50,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   loading?: boolean;
 }
 
-export function Button({ variant = 'default', size = 'md', loading, className, asChild, disabled, children, ...props }: ButtonProps & { asChild?: boolean }) {
+export function Button({ variant = 'default', size = 'md', loading, className, asChild, disabled, type, children, ...props }: ButtonProps & { asChild?: boolean }) {
   const Tag: any = asChild ? Slot : 'button';
   const base =
-    'inline-flex items-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.985]';
+    'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.985]';
   const sizes: Record<string, string> = {
     sm: 'px-2.5 py-1.5 text-xs',
     md: 'px-3.5 py-2 text-sm',
@@ -78,7 +78,7 @@ export function Button({ variant = 'default', size = 'md', loading, className, a
   );
   return (
     <Tag
-      type="button"
+      {...(asChild ? {} : { type: type ?? 'button' })}
       className={cn(base, sizes[size], variants[variant], className)}
       disabled={disabled || loading}
       {...props}
@@ -341,15 +341,18 @@ export function Dialog({ ...props }: React.ComponentProps<typeof RadixDialog.Roo
 export { RadixDialog as DialogPrimitive };
 export const DialogTrigger = RadixDialog.Trigger;
 export const DialogClose = RadixDialog.Close;
-export function DialogContent({ ...props }: React.ComponentPropsWithoutRef<typeof RadixDialog.Content>) {
-  const { className, ...rest } = props as { className?: string } & React.ComponentPropsWithoutRef<typeof RadixDialog.Content>;
+export function DialogContent({ className, children, ...rest }: React.ComponentPropsWithoutRef<typeof RadixDialog.Content>) {
   return (
     <RadixDialog.Portal>
       <RadixDialog.Overlay className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
       <RadixDialog.Content
-        className={cn('fixed left-1/2 top-1/2 z-50 w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-white p-0 shadow-card data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:slide-in-from-right data-[state=open]:slide-in-from-left', className)}
+        className={cn(
+          'fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-border bg-white p-0 shadow-card data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0',
+          className,
+        )}
+        {...rest}
       >
-        {props.children}
+        {children}
         <RadixDialog.Close className="absolute right-4 top-4 rounded-lg p-1 text-muted-foreground hover:bg-muted">
           <X className="h-4 w-4" />
           <span className="sr-only">Close</span>

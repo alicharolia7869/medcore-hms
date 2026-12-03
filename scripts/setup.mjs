@@ -69,6 +69,7 @@ SEED_DEMO_PASSWORD=Medcore@123
 `;
 
 const webEnv = `# MedCore HMS web app - local development
+NEXT_PUBLIC_API_BASE=http://localhost:4000/api/v1
 NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
 NEXT_PUBLIC_SOCKET_URL=http://localhost:4000
 NEXT_PUBLIC_APP_NAME=MedCore HMS

@@ -582,7 +582,7 @@ export class AuthService {
     return { success: true, message: 'Password updated. You can now sign in.' };
   }
 
-  async resendVerification(email: string, meta: RequestMeta) {
+  async resendVerification(email: string, _meta: RequestMeta) {
     const user = await this.prisma.user.findFirst({
       where: { email: email.toLowerCase(), deletedAt: null },
     });

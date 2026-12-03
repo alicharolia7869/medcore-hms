@@ -11,7 +11,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const { bootstrapped, user } = useAuthStore();
   useEffect(() => {
-    if (bootstrapped && !user) router.replace('/auth/login');
+    if (bootstrapped && !user) router.replace('/login');
   }, [bootstrapped, user, router]);
   if (!bootstrapped || !user) return null;
 

@@ -1,5 +1,12 @@
+import { config as loadEnv } from 'dotenv';
+import { resolve } from 'node:path';
+
+// Load apps/api/.env so DATABASE_URL / SEED_DEMO_PASSWORD are available when the
+// seed is run directly (ts-node does not auto-load .env, unlike the Prisma CLI).
+loadEnv({ path: resolve(__dirname, '../.env') });
+
 import { PrismaClient } from '@prisma/client';
-import bcrypt from 'bcryptjs';
+import * as bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
@@ -100,6 +107,7 @@ async function seed() {
   });
 
   const [doctorUser] = await prisma.user.findMany({ where: { role: 'DOCTOR', email: 'doctor@medcore.dev', isActive: true }, orderBy: { createdAt: 'asc' } });
+  const patientUser = await prisma.user.findFirst({ where: { role: 'PATIENT', email: 'patient@medcore.dev' } });
   const doctor = await prisma.doctor.create({
     data: {
       hospitalId: hospital.id,
@@ -116,7 +124,7 @@ async function seed() {
   // ------------------------------- patients
   const patients = await prisma.patient.createMany({
     data: [
-      { hospitalId: hospital.id, patientCode: code('HMS-P', 5), firstName: 'Priya', lastName: 'Sharma', dateOfBirth: new Date('1988-02-11'), gender: 'FEMALE', phone: '9876541230', email: 'priya@example.com', bloodGroup: 'B_POSITIVE', notes: 'Patient with hypertension.' },
+      { hospitalId: hospital.id, userId: patientUser?.id ?? null, patientCode: code('HMS-P', 5), firstName: 'Priya', lastName: 'Sharma', dateOfBirth: new Date('1988-02-11'), gender: 'FEMALE', phone: '9876541230', email: 'priya@example.com', bloodGroup: 'B_POSITIVE', notes: 'Patient with hypertension.' },
       { hospitalId: hospital.id, patientCode: code('HMS-P', 5), firstName: 'Ravi', lastName: 'Nair', dateOfBirth: new Date('1994-07-22'), gender: 'MALE', phone: '8790123456', email: 'ravi@example.com', notes: 'Annual checkup patient.' },
       { hospitalId: hospital.id, patientCode: code('HMS-P', 5), firstName: 'Sophie', lastName: 'Mendes', dateOfBirth: new Date('1999-12-01'), gender: 'FEMALE', phone: '9021099999', email: 'sophie@example.com', notes: 'Diabetes follow-up.' },
       { hospitalId: hospital.id, patientCode: code('HMS-P', 5), firstName: 'Ashok', lastName: 'Patel', dateOfBirth: new Date('2003-05-30'), gender: 'MALE', phone: '8767812010', notes: 'Needs parental care.' },
