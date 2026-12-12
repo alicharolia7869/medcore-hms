@@ -1,7 +1,7 @@
 # MedCore HMS — Deployment Status Report
 
-**Updated:** 2026-12-03 (re-verified 12:47 +05:30)
-**Production Readiness Verdict:** **BLOCKED — Required GitHub credentials/repo access and Vercel project/database configuration are missing**
+**Updated:** 2026-12-12 (10:07 +05:30)
+**Production Readiness Verdict:** **PARTIAL — Frontend deployed & live on Vercel (`https://medcore-hms-kappa.vercel.app`); Backend (`ali-charolia/api`) & GitHub push still blocked on missing `DATABASE_URL` / secrets and GitHub auth**
 
 > All checks below reflect directly observed command outputs and HTTP responses. No deployment or live test is marked passing without direct verification.
 
@@ -26,11 +26,12 @@
   - Either `alicharolia7869/medcore-hms` is private (inaccessible without a valid token/SSH key) or has not been created yet under `alicharolia7869`.
 
 ## 4. Frontend Vercel Deployment URL
-- **Target Domain:** https://medcore-hms-dun.vercel.app
-- **Project Status (`medcore-hms`):** **NOT FOUND under authenticated team `ali-charolia`**
-  - `vercel project inspect medcore-hms` (and previously recorded project IDs `prj_tL8DPIetWcHk0UlOA96GMKWrTcPO`, `prj_rylsSpqxHya1YDoCrAJTkHEtxfh9`) all return `project_not_found`.
-  - Per strict policy (*do not recreate existing Vercel projects*), a new project was not created.
-  - Live HTTP check (`GET https://medcore-hms-dun.vercel.app/`): **404 `DEPLOYMENT_NOT_FOUND`**.
+- **Project:** `ali-charolia/medcore-hms` (`prj_c2YO22UcahOdCdfKrtCzhf2vLeIQ`), `Root Directory: apps/web`, `Framework: nextjs`, `Node.js: 24.x`
+- **Production Alias:** https://medcore-hms-kappa.vercel.app
+- **Deployment URL:** https://medcore-j1seex1yj-ali-charolia.vercel.app
+- **Inspector:** https://vercel.com/ali-charolia/medcore-hms/3RuRxBd2DDYmsaZoQ9e9PhyYzTbN
+- **Status:** **READY** — `vercel curl /` and `vercel curl /login` returned `HTTP/1.1 200 OK` (note: Vercel Deployment Protection `vercel_authentication` is enabled by default on the project).
+- **Note:** `NEXT_PUBLIC_API_BASE` is not yet set on `medcore-hms`; configure it once the backend is deployed and redeploy.
 
 ## 5. Backend Vercel Deployment URL
 - **Target Domain:** https://api-phi-ebon-57.vercel.app
