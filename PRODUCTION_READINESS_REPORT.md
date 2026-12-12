@@ -8,6 +8,37 @@ successful without direct verification.
 
 ---
 
+## 0b. INCIDENT — 2026-12-03 (Vercel relink disruption) — ACTION REQUIRED
+
+While attempting the backend, `vercel link --yes --project <name>` re-resolved the
+project links and **replaced the original projects with empty duplicates**, taking the
+live frontend offline. Current verified state:
+
+| Item | State |
+|---|---|
+| GitHub | ✅ Code pushed to default branch `fix/medcore-hms-stability` (commit `feat: production readiness…`). |
+| Frontend `medcore-hms` | ❌ Original project (alias `medcore-hms-dun.vercel.app`, was 200) replaced by empty project `prj_tL8D…`; old alias now **404**. A fresh deploy (`medcore-hms-ruddy.vercel.app`) builds but returns **NOT_FOUND** because the project has **no Root Directory** set. |
+| Backend `api` | ❌ Empty duplicate project `prj_Nw89…` with **0 env vars**; original `api` project (had 6 vars, served `api-phi-ebon-57`) no longer linked; live API **404**. `DATABASE_URL` still not set. |
+
+### Exact recovery (dashboard — 2 minutes, non-destructive)
+1. **Frontend**: Vercel → `medcore-hms` → *Settings → Build & Development* →
+   **Root Directory = `apps/web`**, **Framework Preset = Next.js** → Save →
+   *Deployments → … → Redeploy* (or `vercel --prod` after linking). The code is on GitHub.
+2. **Frontend env**: add `NEXT_PUBLIC_API_BASE = https://<backend-url>/api/v1` (Production).
+3. **Backend**: Vercel → `api` → *Settings* → **Root Directory = `apps/api`**,
+   Build Command `npm run build`, Output `dist`, Framework = Other →
+   add env `DATABASE_URL` (managed PG), `NODE_ENV`, `JWT_ACCESS_SECRET`,
+   `JWT_REFRESH_SECRET`, `ENCRYPTION_KEY`, `APP_URL`, `CORS_ORIGINS` → Redeploy.
+4. Run `npm run db:deploy` (migrate deploy) against the production DB, then verify
+   `/api/v1/health`, `/api/v1/health/ready`, `POST /api/v1/auth/login`.
+
+> Root cause of the disruption: the Vercel CLI was authenticated to team `ali-charolia`
+> but the original live projects were linked under a different resolved context; `vercel link`
+> created new empty same-name projects. No data was deleted; only Vercel project links/deployments
+> were affected. GitHub source is intact.
+
+---
+
 ## 0. DevOps run — 2026-12-03 (DATABASE_URL verification)
 
 **Outcome: 🛑 STOPPED — `DATABASE_URL` is NOT present in the `api` Vercel project.** No
